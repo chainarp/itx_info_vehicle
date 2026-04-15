@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ============================================ -->
+    <!-- Main Menu: Vehicle Parts (App)               -->
+    <!-- ============================================ -->
+    <menuitem id="menu_vehicle_parts_root"
+              name="Vehicle Parts >>"
+              web_icon="itx_info_vehicle,static/description/icon.png"
+              sequence="45"/>
+
+    <!-- ============================================ -->
+    <!-- Operations                                   -->
+    <!-- ============================================ -->
+    <menuitem id="menu_vehicle_parts_operations"
+              name="Operations"
+              parent="menu_vehicle_parts_root"
+              sequence="70"/>
+
+    <!-- Purchases -->
+    <menuitem id="menu_operations_purchases"
+              name="Purchases"
+              parent="menu_vehicle_parts_operations"
+              sequence="10"/>
+
+    <menuitem id="menu_operations_purchase_orders"
+              name="Purchase Orders"
+              parent="menu_operations_purchases"
+              action="purchase.purchase_form_action"
+              sequence="1"/>
+
+    <!-- Sales -->
+    <menuitem id="menu_operations_sales"
+              name="Sales"
+              parent="menu_vehicle_parts_operations"
+              sequence="20"/>
+
+    <menuitem id="menu_operations_sales_orders"
+              name="Sales Orders"
+              parent="menu_operations_sales"
+              action="sale.action_orders"
+              sequence="1"/>
+
+    <!-- Transfers -->
+    <menuitem id="menu_operations_transfers"
+              name="Transfers"
+              parent="menu_vehicle_parts_operations"
+              sequence="30"/>
+
+    <menuitem id="menu_operations_receipts"
+              name="Receipts"
+              parent="menu_operations_transfers"
+              action="stock.method_action_picking_tree_incoming"
+              groups="stock.group_stock_manager,stock.group_stock_user"
+              sequence="1"/>
+
+    <menuitem id="menu_operations_deliveries"
+              name="Deliveries"
+              parent="menu_operations_transfers"
+              action="stock.method_action_picking_tree_outgoing"
+              groups="stock.group_stock_manager,stock.group_stock_user"
+              sequence="2"/>
+
+    <menuitem id="menu_operations_dropships"
+              name="Dropships"
+              parent="menu_operations_transfers"
+              action="stock_dropshipping.action_picking_tree_dropship"
+              sequence="3"/>
+
+    <!-- Manufacturing -->
+    <menuitem id="menu_operations_manufacturing"
+              name="Manufacturing"
+              parent="menu_vehicle_parts_operations"
+              sequence="40"/>
+
+    <menuitem id="menu_operations_unbuild"
+              name="Unbuild Orders"
+              parent="menu_operations_manufacturing"
+              action="mrp.mrp_unbuild"
+              sequence="1"/>
+
+    <!-- Adjustments -->
+    <menuitem id="menu_operations_adjustments"
+              name="Adjustments"
+              parent="menu_vehicle_parts_operations"
+              sequence="50"/>
+
+    <menuitem id="menu_operations_physical_inventory"
+              name="Physical Inventory"
+              parent="menu_operations_adjustments"
+              action="stock.action_view_inventory_tree"
+              sequence="1"/>
+
+    <menuitem id="menu_operations_scrap"
+              name="Scrap"
+              parent="menu_operations_adjustments"
+              action="stock.action_stock_scrap"
+              sequence="2"/>
+
+    <!-- ============================================ -->
+    <!-- Products                                     -->
+    <!-- ============================================ -->
+    <menuitem id="menu_vehicle_parts_products"
+              name="Products"
+              parent="menu_vehicle_parts_root"
+              sequence="80"/>
+
+    <menuitem id="menu_vehicle_products_template"
+              name="Products"
+              parent="menu_vehicle_parts_products"
+              action="mrp.product_template_action"
+              sequence="1"/>
+
+    <menuitem id="menu_vehicle_products_variant"
+              name="Product Variants"
+              parent="menu_vehicle_parts_products"
+              action="mrp.mrp_product_variant_action"
+              groups="product.group_product_variant"
+              sequence="2"/>
+
+    <menuitem id="menu_vehicle_products_lot"
+              name="Lots/Serial Numbers"
+              parent="menu_vehicle_parts_products"
+              action="stock.action_production_lot_form"
+              groups="stock.group_production_lot"
+              sequence="3"/>
+
+    <menuitem id="menu_vehicle_products_bom"
+              name="Bills of Materials"
+              parent="menu_vehicle_parts_products"
+              action="mrp.mrp_bom_form_action"
+              sequence="4"/>
+
+    <!-- ============================================ -->
+    <!-- Configuration                                -->
+    <!-- ============================================ -->
+    <menuitem id="menu_vehicle_parts_config"
+              name="Configuration"
+              parent="menu_vehicle_parts_root"
+              sequence="90"/>
+
+    <!-- Vehicle Spec -->
+    <menuitem id="menu_config_vehicle_spec"
+              name="Vehicle Spec"
+              parent="menu_vehicle_parts_config"
+              sequence="10"/>
+
+    <menuitem id="menu_config_brand"
+              name="Brands"
+              parent="menu_config_vehicle_spec"
+              action="itx_info_vehicle_brand_action"
+              sequence="10"/>
+
+    <menuitem id="menu_config_model"
+              name="Models"
+              parent="menu_config_vehicle_spec"
+              action="itx_info_vehicle_model_action"
+              sequence="20"/>
+
+    <menuitem id="menu_config_generation"
+              name="Generations"
+              parent="menu_config_vehicle_spec"
+              action="itx_info_vehicle_generation_action"
+              sequence="30"/>
+
+    <menuitem id="menu_config_spec"
+              name="Specs"
+              parent="menu_config_vehicle_spec"
+              action="itx_info_vehicle_spec_action"
+              sequence="40"/>
+
+    <!-- Vehicle Data -->
+    <menuitem id="menu_config_vehicle_data"
+              name="Vehicle Data"
+              parent="menu_vehicle_parts_config"
+              sequence="20"/>
+
+    <menuitem id="menu_config_body_type"
+              name="Body Types"
+              parent="menu_config_vehicle_data"
+              action="itx_info_vehicle_mgr_body_type_action"
+              sequence="10"/>
+
+    <menuitem id="menu_config_engine"
+              name="Engines"
+              parent="menu_config_vehicle_data"
+              action="itx_info_vehicle_mgr_engine_action"
+              sequence="20"/>
+
+    <!-- Vehicle Part Data -->
+    <menuitem id="menu_config_part_data"
+              name="Vehicle Part Data"
+              parent="menu_vehicle_parts_config"
+              sequence="30"/>
+
+    <menuitem id="menu_config_part_category"
+              name="Part Categories"
+              parent="menu_config_part_data"
+              action="itx_info_vehicle_part_category_action"
+              sequence="10"/>
+
+    <menuitem id="menu_config_part_origin"
+              name="Part Origins"
+              parent="menu_config_part_data"
+              action="itx_info_vehicle_part_origin_action"
+              sequence="20"/>
+
+    <menuitem id="menu_config_part_condition"
+              name="Part Conditions"
+              parent="menu_config_part_data"
+              action="itx_info_vehicle_part_condition_action"
+              sequence="30"/>
+
+    <!-- Template Data -->
+    <menuitem id="menu_config_template_data"
+              name="Template Data"
+              parent="menu_vehicle_parts_config"
+              sequence="40"/>
+
+    <menuitem id="menu_config_template_part"
+              name="Part Templates"
+              parent="menu_config_template_data"
+              action="itx_info_vehicle_template_part_action"
+              sequence="10"/>
+
+    <menuitem id="menu_config_template_bom"
+              name="BOM Templates"
+              parent="menu_config_template_data"
+              action="itx_info_vehicle_template_bom_action"
+              sequence="20"/>
+
+</odoo>
