@@ -67,18 +67,6 @@
               action="stock_dropshipping.action_picking_tree_dropship"
               sequence="3"/>
 
-    <!-- Manufacturing -->
-    <menuitem id="menu_operations_manufacturing"
-              name="Manufacturing"
-              parent="menu_vehicle_parts_operations"
-              sequence="40"/>
-
-    <menuitem id="menu_operations_unbuild"
-              name="Unbuild Orders"
-              parent="menu_operations_manufacturing"
-              action="mrp.mrp_unbuild"
-              sequence="1"/>
-
     <!-- Adjustments -->
     <menuitem id="menu_operations_adjustments"
               name="Adjustments"
@@ -108,13 +96,13 @@
     <menuitem id="menu_vehicle_products_template"
               name="Products"
               parent="menu_vehicle_parts_products"
-              action="mrp.product_template_action"
+              action="stock.product_template_action_product"
               sequence="1"/>
 
     <menuitem id="menu_vehicle_products_variant"
               name="Product Variants"
               parent="menu_vehicle_parts_products"
-              action="mrp.mrp_product_variant_action"
+              action="stock.stock_product_normal_action"
               groups="product.group_product_variant"
               sequence="2"/>
 
@@ -124,12 +112,6 @@
               action="stock.action_production_lot_form"
               groups="stock.group_production_lot"
               sequence="3"/>
-
-    <menuitem id="menu_vehicle_products_bom"
-              name="Bills of Materials"
-              parent="menu_vehicle_parts_products"
-              action="mrp.mrp_bom_form_action"
-              sequence="4"/>
 
     <!-- ============================================ -->
     <!-- Configuration                                -->
